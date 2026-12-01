@@ -116,6 +116,7 @@ main{max-width:1240px;margin:0 auto;padding:16px 20px 90px}
 .legend .mk{color:var(--stop)}
 .slot{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:var(--soft)}
 .slot .h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.slot .about{color:var(--sub);font-size:13.5px;margin:4px 0}
 .steps{display:flex;gap:3px;margin-top:8px}
 .steps div{flex:1;min-width:0;text-align:center;font-size:11px;color:var(--sub)}
 .steps i{display:block;height:7px;border-radius:3px;background:var(--line);margin-bottom:3px}
@@ -131,6 +132,9 @@ td.s{color:var(--sub);font-size:13px;white-space:nowrap}
 .tblwrap{overflow-x:auto}
 .tblscroll{overflow-x:auto;max-width:100%}
 .chgrid.in{margin-bottom:6px}
+.entry{display:flex;align-items:baseline;gap:10px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c,var(--line));border-radius:12px;padding:12px 16px;margin-bottom:10px;font-size:16px;font-weight:600}
+.entry .go{margin-left:auto;font-weight:400;font-size:14px;color:var(--accent)}
+td.w{white-space:normal;min-width:150px}
 .home.one{grid-template-columns:1fr}
 .tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin-top:6px}
 .tl div{border-radius:8px;padding:6px 8px;background:var(--soft);border:1px solid var(--line);font-size:12.5px}
@@ -201,6 +205,7 @@ details summary{cursor:pointer;color:var(--accent);font-size:13px;padding:4px 0}
   td[data-l]::before{content:attr(data-l);color:var(--sub);font-size:12px}
   td.t{grid-column:1/-1;display:block;font-weight:600;min-width:0}
   td.t::before{content:none}
+  td.w{grid-column:1/-1;min-width:0}
 }
 </style>
 </head>
@@ -338,7 +343,7 @@ function header(r){
   var n=allPending().length;
   var navs=['<a href="#/" class="'+(r.name==="home"?"on":"")+'">首頁</a>',
     '<a href="#/todo" class="'+(r.name==="todo"||r.name==="item"?"on":"")+'">等你決定'+(n?' <b>'+n+'</b>':'')+'</a>'];
-  A(SNAP&&SNAP.businesses).forEach(function(b){navs.push('<a href="'+href("biz",b)+'" class="'+((r.name==="biz"&&r.a===b)||(r.name==="unit"&&uByKey(r.a)&&uByKey(r.a).business===b)?"on":"")+'">'+esc(b)+'</a>');});
+  A(SNAP&&SNAP.businesses).forEach(function(b){navs.push('<a href="'+href("biz",b)+'" class="'+((r.name==="biz"&&r.a===b)||((r.name==="unit"||r.name==="list")&&uByKey(r.a)&&uByKey(r.a).business===b)?"on":"")+'">'+esc(b)+'</a>');});
   navs.push('<a href="#/res" class="'+(r.name==="res"?"on":"")+'">資源與成本</a>');
   var right="";
   if(SNAP){
@@ -422,6 +427,7 @@ function pItem(r){
   if(p.hint) h+='<div class="hint">'+esc(p.hint)+'</div>';
   return h+'</div></div></div>';
 }
+function clip(t,n){t=S(t);return t.length>n?t.slice(0,n)+"…":t;}
 function unitNow(u){
   var st=O(u.status),s=uState(u),hl=S(st.headline);
   if(!u.has_data) return '<div class="now o">還沒有資料</div>';
@@ -433,7 +439,7 @@ function unitNow(u){
 function unitCard(u){
     var st=O(u.status),un=O(st.unit),s=uState(u);
     var sub=[un.topic?"題材："+un.topic:"",un.cadence].filter(function(x){return x;}).join("｜");
-    var slots=A(st.slots).map(function(sl){return '<span><i class="sq '+esc(sl.state)+'"></i>'+esc((sl.when||"")+(sl.id?" "+sl.id:""))+'</span>';}).join("");
+    var slots=A(st.slots).map(function(sl){return '<span><i class="sq '+esc(sl.state)+'"></i>'+esc((sl.when||"")+(sl.id?" "+sl.id:"")+(sl.title?" "+clip(sl.title,12):""))+'</span>';}).join("");
     var sm=A(st.summary).slice(0,3).map(function(m){return '<div><div class="v">'+esc(m.value)+'</div><div class="l">'+esc(m.label)+'</div></div>';}).join("");
     var bs=st.daily&&A(st.daily.points).length?'<div class="bars" style="--c:'+uColor(u)+'">'+bars(st.daily.points,st.daily.marks)+'</div>':"";
     return '<a class="ch'+(s==="stop"?" bad":"")+'" style="--c:'+uColor(u)+'" href="'+href("unit",u.key)+'"><div class="top">'+avatar(u)+'<div><div class="nm">'+esc(uName(u))+'</div><div class="sub">'+esc(sub)+'</div></div></div>'+
@@ -475,6 +481,7 @@ function pUnit(r){
   h+=unitNow(u);
   var pe=A(u.pending).map(function(p){return Object.assign({},p,{_u:u});});
   if(pe.length) h+='<div class="sec">等你決定</div>'+pe.map(todoRow).join("");
+  A(st.lists).forEach(function(l){h+='<a class="entry" style="--c:'+uColor(u)+'" href="'+href("list",u.key,l.id)+'"><span>'+esc(l.label)+'（'+esc(l.count)+'）</span><span class="go">看明細 →</span></a>';});
   if(A(st.metrics).length) h+='<div class="row r6">'+st.metrics.map(function(m){return '<div class="card"><div class="kl">'+esc(m.label)+'</div><div class="kv">'+esc(m.value)+'</div>'+(m.sub?'<div class="ks">'+esc(m.sub)+'</div>':'')+'</div>';}).join("")+'</div>';
   var dl=st.daily;
   var hasSlots=A(st.slots).length>0;
@@ -488,7 +495,7 @@ function pUnit(r){
       if(stp&&A(stp.names).length){
         sh='<div class="steps">'+stp.names.map(function(n,i){var cl=i<stp.done?"dn":(stp.current===i?"cur "+esc(sl.state):"");return '<div class="'+cl+'"><i></i>'+esc(n)+'</div>';}).join("")+'</div>';
       }
-      return '<div class="slot"><div class="h"><i class="sq '+esc(sl.state)+'"></i><b>'+esc(sl.when)+'</b>'+(sl.id?'<span>'+esc(sl.id)+'</span>':'')+(sl.title?'<span>'+esc(sl.title)+'</span>':'')+'</div>'+(sl.text?'<div>'+esc(sl.text)+'</div>':'')+sh+'</div>';}).join("")+'</div>';
+      return '<div class="slot"><div class="h"><i class="sq '+esc(sl.state)+'"></i><b>'+esc(sl.when)+'</b>'+(sl.id?'<span>'+esc(sl.id)+'</span>':'')+(sl.title?'<span>'+esc(sl.title)+'</span>':'')+'</div>'+(sl.about?'<div class="about">'+esc(clip(sl.about,60))+'</div>':'')+(sl.text?'<div>'+esc(sl.text)+'</div>':'')+sh+'</div>';}).join("")+'</div>';
   }
   var w=st.works;
   if(w&&A(w.rows).length){
@@ -501,6 +508,20 @@ function pUnit(r){
   if(lg.length) blocks+='<div class="card"><h2>停線與等待紀錄</h2>'+lg.map(function(e){return '<div class="alert"><span class="dot d-'+esc(e.kind)+'"></span><div>'+esc((e.at?e.at+"　":"")+e.text)+(e.sub?'<small>'+esc(e.sub)+'</small>':'')+'</div></div>';}).join("")+'</div>';
   if(se.length) blocks+='<div class="card"><h2>這一台的設定</h2><div class="cfg">'+se.map(function(e){return (e.label?'<span>'+esc(e.label)+'</span>':'')+esc(e.text);}).join("<br>")+'</div></div>';
   if(blocks) h+='<div class="row r12">'+blocks+'</div>';
+  return h;
+}
+function pList(r){ // 單位頁上某一個「明細」的子頁（status.json 的 lists）
+  var u=uByKey(r.a);
+  if(!u) return back("回首頁","#/")+'<div class="empty">沒有這一台</div>';
+  var to=href("unit",u.key),l=A(O(u.status).lists).filter(function(x){return x.id===r.b;})[0];
+  if(!l) return back("回"+uName(u),to)+'<div class="empty">沒有這一份明細</div>';
+  var h=back("回"+uName(u),to)+'<div class="crumb">首頁　›　'+esc(u.business)+'事業　›　'+esc(uName(u))+'　›　<b>'+esc(l.label)+'</b></div><br>';
+  h+='<div class="sec">'+chtag(u)+'　'+esc(uName(u))+'：'+esc(l.label)+' <small>共 '+esc(l.count)+' 筆'+(A(l.rows).length<l.count?'，只列最新 '+A(l.rows).length+' 筆':'')+'，新的在上</small></div>';
+  if(!A(l.rows).length) return h+'<div class="empty">'+esc(l.empty)+'</div>';
+  var cols=A(l.columns),wide=cols.map(function(c,i){return l.rows.some(function(rw){return S(A(rw)[i]).length>14;});});
+  if(l.note) h+='<p class="hello2" style="margin:0 0 12px">'+esc(l.note)+'</p>';
+  h+='<div class="card"><div class="tblscroll"><table><thead><tr>'+cols.map(function(c){return '<th>'+esc(c)+'</th>';}).join("")+'</tr></thead><tbody>'+
+    l.rows.map(function(rw){return '<tr>'+cols.map(function(c,i){var v=S(A(rw)[i]);return '<td class="'+(wide[i]?"w":i===0?"s":"")+'" data-l="'+esc(c)+'">'+(v?esc(v):"—")+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table></div></div>';
   return h;
 }
 function pRes(){
@@ -525,7 +546,7 @@ function render(){
   if(MODE==="needcfg"){app.innerHTML='<div class="login"><h2>還沒設定</h2><p>請用「設定連結」打開一次（網址後面帶 #u=…&k=…），之後只要輸入帳號密碼。</p></div>';return;}
   if(!SNAP){app.innerHTML='<div class="login"><h2>公司看板</h2><p>'+esc(ERR||"讀取中…")+'</p></div>';return;}
   var body="";
-  var fn={home:pHome,todo:pTodo,item:pItem,biz:pBiz,unit:pUnit,res:pRes}[r.name]||pHome;
+  var fn={home:pHome,todo:pTodo,item:pItem,biz:pBiz,unit:pUnit,list:pList,res:pRes}[r.name]||pHome;
   body=safe(function(){return fn(r);},'<div class="note bad">這一頁畫不出來，請回首頁。</div>');
   var note=ERR?'<div class="note bad">'+esc(ERR)+'</div>':"";
   var y=window.scrollY;
