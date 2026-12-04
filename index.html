@@ -256,6 +256,86 @@ details summary{cursor:pointer;color:var(--accent);font-size:13px;padding:4px 0}
   .dtab td.w2{white-space:normal}
   .ttl{font-size:22px}.dtabs a{padding:7px 12px;font-size:14.5px}
 }
+/* ---------- 成本與額度（FORMAT.md 的 cost／quota） ---------- */
+.entry .esum{font-weight:400;font-size:14px;color:var(--sub);margin-left:14px}
+.gr{display:inline-block;font-size:11px;line-height:1.5;border-radius:4px;padding:0 5px;margin-left:5px;vertical-align:1px;font-weight:500;white-space:nowrap;border:1px dashed #cfb98a;color:#8a6d2b;background:#fbf6ec}
+.gr.est{border-style:solid;border-color:#bcd0e6;color:var(--accent);background:var(--me-bg)}
+.rng{font-size:12.5px;color:var(--sub);font-weight:400;margin-left:3px}
+.nul{color:var(--sub);font-weight:400}
+.resline .rq{flex-basis:calc(100% + 20px);display:flex;gap:4px 26px;flex-wrap:wrap;align-items:center;padding:7px 12px;margin:-4px -10px 2px;border-radius:8px;background:var(--soft)}
+.resline .rq.warn{background:var(--wait-bg);color:var(--wait)}.resline .rq.warn b{color:var(--wait)}
+.resline .rq.stop{background:var(--stop-bg);color:var(--stop);font-weight:600}.resline .rq.stop b{color:var(--stop)}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
+.qt{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.qt.w2{grid-column:span 2}
+.qt .kv{font-size:24px}
+.qt .big{font-size:16.5px;font-weight:700;line-height:1.4}
+.qt.stale .kv{color:var(--sub)}
+.light{display:flex;gap:4px;align-items:baseline;padding:9px 14px;border-radius:10px;font-size:14.5px;font-weight:600;margin-bottom:8px}
+.light .dot{flex:none}
+.light.ok{background:#e9f4ee;color:var(--ok)}.light.warn{background:var(--wait-bg);color:var(--wait)}
+.light.stop{background:var(--stop-bg);color:var(--stop)}.light.unknown{background:var(--soft);color:var(--sub)}
+.d-warn{background:var(--wait)}.d-unknown{background:var(--off)}
+.seg{display:flex;height:24px;border-radius:6px;overflow:hidden;background:var(--soft);border:1px solid var(--line);margin:4px 0 6px}
+.seg i{display:block;height:100%;min-width:2px;border-right:2px solid #fff}
+.seg i:last-child{border-right:0}
+.inf{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.6) 0 4px,transparent 4px 9px)!important}
+.sw2{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px}
+.srow{display:grid;grid-template-columns:16px minmax(0,1fr) 110px 150px;gap:2px 12px;padding:9px 4px;border-bottom:1px solid var(--line);align-items:baseline;font-size:14.5px}
+.srow:last-child{border-bottom:0}
+.srow.der{background:repeating-linear-gradient(135deg,#faf8f4 0 6px,#f3efe8 6px 12px);border-radius:6px}
+.srow .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.srow .nt{grid-column:2/-1;font-size:12.5px;color:var(--sub);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.crow{display:grid;grid-template-columns:minmax(0,1.7fr) 110px 170px 80px minmax(0,1.3fr) 18px;gap:4px 14px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line);font-size:14.5px;border-left:4px solid var(--c,transparent);border-radius:4px}
+a.crow:hover{background:var(--soft)}
+.crow:last-child{border-bottom:0}
+.crow.hd{font-size:12.5px;color:var(--sub);padding-top:0;border-left-color:transparent}
+.crow .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.crow .wl{font-size:12.5px;color:var(--sub);display:block;margin-top:2px}
+.crow .go{color:var(--accent);text-align:right}
+.ctiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;margin-bottom:12px;align-items:start}
+.ch3{font-size:13.5px;font-weight:700;margin:0 0 8px;color:var(--ink)}
+.ch3 small{font-weight:400;color:var(--sub);margin-left:6px}
+.pb{display:grid;grid-template-columns:minmax(60px,110px) minmax(0,1fr) 78px 112px;gap:2px 10px;align-items:center;font-size:13.5px;padding:3px 0}
+.pb .bk{height:12px;background:#efebe4;border-radius:3px;position:relative;overflow:hidden}
+.pb .bk i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--c,var(--accent))}
+.pb .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.trend{display:flex;align-items:flex-end;gap:8px;height:168px;padding-top:4px}
+.trend div>*{flex:none}
+.trend div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.trend i{display:block;width:70%;max-width:46px;background:var(--c,var(--accent));border-radius:3px 3px 0 0;min-height:2px;opacity:.85}
+.trend div:last-child i{opacity:1}
+.trend b{font-size:12px;font-variant-numeric:tabular-nums;margin-bottom:3px;white-space:nowrap}
+.trend span{font-size:11.5px;color:var(--sub);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;border-top:1px solid var(--line);padding-top:3px;width:100%;text-align:center}
+.citem{border-bottom:1px solid var(--line)}
+.citem:last-child{border-bottom:0}
+.citem>summary{display:grid;grid-template-columns:minmax(0,1fr) 100px 160px;gap:2px 14px;align-items:baseline;padding:9px 4px;color:var(--ink);font-size:14.5px;list-style:none}
+.citem>summary::-webkit-details-marker{display:none}
+.citem>summary .t::before{content:'▸';display:inline-block;width:16px;color:var(--accent)}
+.citem[open]>summary .t::before{content:'▾'}
+.citem>summary .w{font-size:12.5px;color:var(--sub);margin-left:6px}
+.citem>summary .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.citem .body{padding:2px 4px 12px 20px}
+.citem[open]{background:var(--soft);border-radius:8px}
+@media (max-width:820px){.cgrid{grid-template-columns:1fr}}
+@media (max-width:640px){.entry .esum{display:block;margin-left:0;margin-top:2px}}
+@media (max-width:640px){
+  .qt.w2{grid-column:1/-1}
+  .srow{grid-template-columns:16px minmax(0,1fr) auto;}
+  .srow .p{grid-column:2/-1;text-align:left}
+  .crow{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+  .crow.hd{display:none}
+  .crow .nm{grid-column:1/-1}
+  .crow .n{text-align:left}
+  .crow .n[data-l]::before{content:attr(data-l)'　';color:var(--sub);font-size:12px}
+  .crow .go{display:none}
+  .pb{grid-template-columns:70px minmax(0,1fr) auto;}
+  .pb .p{grid-column:2/-1;text-align:left;font-size:12.5px}
+  .citem>summary{grid-template-columns:minmax(0,1fr) auto}
+  .citem>summary .p{grid-column:1/-1;text-align:left;padding-left:16px}
+  .trend{gap:4px}
+}
 </style>
 </head>
 <body>
@@ -392,7 +472,7 @@ function header(r){
   var n=allPending().length;
   var navs=['<a href="#/" class="'+(r.name==="home"?"on":"")+'">首頁</a>',
     '<a href="#/todo" class="'+(r.name==="todo"||r.name==="item"?"on":"")+'">等你決定'+(n?' <b>'+n+'</b>':'')+'</a>'];
-  A(SNAP&&SNAP.businesses).forEach(function(b){navs.push('<a href="'+href("biz",b)+'" class="'+((r.name==="biz"&&r.a===b)||((r.name==="unit"||r.name==="list"||r.name==="data")&&uByKey(r.a)&&uByKey(r.a).business===b)?"on":"")+'">'+esc(b)+'</a>');});
+  A(SNAP&&SNAP.businesses).forEach(function(b){navs.push('<a href="'+href("biz",b)+'" class="'+((r.name==="biz"&&r.a===b)||((r.name==="unit"||r.name==="list"||r.name==="data"||r.name==="cost")&&uByKey(r.a)&&uByKey(r.a).business===b)?"on":"")+'">'+esc(b)+'</a>');});
   navs.push('<a href="#/res" class="'+(r.name==="res"?"on":"")+'">資源與成本</a>');
   var right="";
   if(SNAP){
@@ -443,8 +523,10 @@ function pHome(){
   if(mc.main_free_gb!=null) rl.push((mc.main_name||"主")+' 槽剩 <b>'+fmtNum(mc.main_free_gb)+' GB</b>');
   if(mc.backup_free_gb!=null) rl.push('備份碟剩 <b>'+fmtNum(mc.backup_free_gb)+' GB</b>');
   rl.push('<a class="go" href="#/res">資源與成本 →</a>');
+  var hq=safe(homeQuota,"");
+  if(hq)rl.unshift(hq);
   var one=!all.length;
-  return h+'<div class="home'+(one?" one":"")+'">'+(one?'':'<div>'+left+'</div>')+'<div>'+right+'</div></div><div class="resline">'+rl.map(function(x){return x.indexOf("<a ")===0?x:'<span>'+x+'</span>';}).join("")+'</div>';
+  return h+'<div class="home'+(one?" one":"")+'">'+(one?'':'<div>'+left+'</div>')+'<div>'+right+'</div></div><div class="resline">'+rl.map(function(x){return x.indexOf("<a ")===0||x.indexOf("<div ")===0?x:'<span>'+x+'</span>';}).join("")+'</div>';
 }
 function pTodo(){
   var all=allPending();
@@ -532,6 +614,8 @@ function pUnit(r){
   if(pe.length) h+='<div class="sec">等你決定</div>'+pe.map(todoRow).join("");
   A(st.lists).forEach(function(l){h+='<a class="entry" style="--c:'+uColor(u)+'" href="'+href("list",u.key,l.id)+'"><span>'+esc(l.label)+'（'+esc(l.count)+'）</span><span class="go">看明細 →</span></a>';});
   if(O(st.data).tabs&&A(st.data.tabs).length)h+='<a class="entry" style="--c:'+uColor(u)+'" href="'+href("data",u.key)+'"><span>'+esc(st.data.label||"數據")+(st.data.entry?'（'+esc(st.data.entry)+'）':'')+'</span><span class="go">看數據 →</span></a>';
+  if(st.cost) h+=safe(function(){return costEntry(u);},"");
+  if(st.quota) h+=safe(function(){return quotaRow(st.quota,u,false)+splitCard(st.quota);},"");
   if(A(st.metrics).length) h+='<div class="row r6">'+st.metrics.map(function(m){return '<div class="card"><div class="kl">'+esc(m.label)+'</div><div class="kv">'+esc(m.value)+'</div>'+(m.sub?'<div class="ks">'+esc(m.sub)+'</div>':'')+'</div>';}).join("")+'</div>';
   var dl=st.daily;
   var hasSlots=A(st.slots).length>0;
@@ -575,6 +659,26 @@ function pList(r){ // 單位頁上某一個「明細」的子頁（status.json �
   return h;
 }
 function pRes(){
+  var qu=quotaUnit(),cus=costUnits();
+  if(!qu&&!cus.length)return pResOld();
+  var mc=O(SNAP.machine),h=back("回首頁","#/")+'<div class="sec">資源與成本</div>';
+  if(qu)h+=safe(function(){return quotaRow(qu.status.quota,qu,true)+splitCard(qu.status.quota);},"");
+  if(cus.length)h+=safe(function(){return unitsCostCard(cus);},"");
+  var ex=cus.filter(function(u){return A(u.status.cost.extras).length;});
+  var disk=(mc.main_free_gb!=null?'<div class="qt"><div class="kl">'+esc(mc.main_name||"主")+' 槽剩</div><div class="kv" style="font-size:19px">'+fmtNum(mc.main_free_gb)+' GB</div>'+(mc.main_total_gb?'<div class="ks">共 '+fmtNum(mc.main_total_gb)+' GB</div>':'')+'</div>':'')+
+    (mc.backup_free_gb!=null?'<div class="qt"><div class="kl">備份碟剩</div><div class="kv" style="font-size:19px">'+fmtNum(mc.backup_free_gb)+' GB</div></div>':'');
+  var old=units().filter(function(x){return x.has_data&&x.status&&x.status.usage&&!x.status.cost;});
+  if(ex.length||disk||old.length){
+    h+='<div class="card"><h2>其他</h2>';
+    ex.forEach(function(u){h+='<div class="ch3" style="margin-top:4px">'+chtag(u)+'</div><div class="ctiles">'+extrasTiles(u.status.cost.extras)+'</div>';});
+    if(disk)h+='<div class="ch3" style="margin-top:4px">這台機器</div><div class="ctiles">'+disk+'</div>';
+    if(old.length)h+='<div class="ch3" style="margin-top:4px">還沒有成本明細的單位</div>'+old.map(function(x){var us=x.status.usage;
+      return '<div class="alert"><div>'+chtag(x)+'　<small style="display:inline">'+esc(x.business)+'</small><div>'+esc(us.text||"")+'</div></div></div>';}).join("");
+    h+='</div>';
+  }
+  return h;
+}
+function pResOld(){ // 沒有任何單位寫 cost／quota 時照舊畫（只有 usage）
   var u=sumUsage(),mc=O(SNAP.machine);
   var h=back("回首頁","#/")+'<div class="sec">資源與成本</div>';
   h+='<div class="row r6"><div class="card"><div class="kl">本週用量（等價）</div><div class="kv">'+(u.n?'US$'+fmtNum(u.eq):'—')+'</div><div class="ks">'+u.n+' 個單位有回報'+(u.missing?'，'+u.missing+' 個沒寫':'')+'</div></div>'+
@@ -586,6 +690,122 @@ function pRes(){
     return '<div class="alert"><div>'+chtag(x)+'　<small style="display:inline">'+esc(x.business)+'</small><div>'+esc(us.text||"")+'</div>'+
       ((typeof us.week_equiv_usd==="number"||typeof us.week_cash_usd==="number")?'<small>等價 '+(typeof us.week_equiv_usd==="number"?'US$'+fmtNum(us.week_equiv_usd):'—')+'　現金 '+(typeof us.week_cash_usd==="number"?'US$'+fmtNum(us.week_cash_usd):'—')+'</small>':'')+'</div></div>';}).join(""):'<div class="empty">還沒有單位回報用量</div>')+'</div>';
   return h;
+}
+
+/* ---------- 成本與額度（FORMAT.md 的 cost／quota；看板只照通用欄位畫，不換算、不加總百分比） ---------- */
+function isN(v){return typeof v==="number"&&isFinite(v);}
+function f2(v){if(!isN(v))return null;if(Math.abs(v)<0.005)v=0;var s=v.toFixed(2).split(".");return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,",")+"."+s[1];}
+function fU(v){var s=f2(v);return s===null?'<span class="nul" title="量不到">—</span>':"US$"+s;}
+function fP(v){var s=f2(v);return s===null?'<span class="nul" title="量不到或還不能換算">—</span>':s+"%";}
+function grTag(g){g=S(g);return g?'<span class="gr'+(g==="推算"?" est":"")+'">'+esc(g)+'</span>':"";}
+function fPG(v,g,rng){ // 百分比一律帶成色；有區間就畫成「4.46%（3.90～5.10）」
+  var r=A(rng);return fP(v)+(r.length===2&&isN(r[0])&&isN(r[1])?'<span class="rng">（'+f2(r[0])+'～'+f2(r[1])+'）</span>':"")+grTag(g);
+}
+function quotaUnit(){ // 帶 quota 的第一台就是全公司的額度來源
+  var u=uByKey(S(SNAP&&SNAP.quota_from));
+  if(u&&O(u.status).quota)return u;
+  return units().filter(function(x){return x.has_data&&O(x.status).quota;})[0]||null;
+}
+function costUnits(){return units().filter(function(x){return x.has_data&&O(x.status).cost;});}
+function winVal(w){return w.stale||!isN(w.used_pct)?"未知":f2(w.used_pct)+"%";}
+function homeQuota(){
+  var u=quotaUnit();if(!u)return "";
+  var q=O(u.status.quota),w=O(A(q.windows)[0]),lf=O(q.left),st=S(O(q.light).state),p=[];
+  if(w.label)p.push(esc(w.label)+' 已用 <b>'+winVal(w)+'</b>');
+  if(lf.text)p.push(w.stale?'還能做多少 <b>未知</b>':esc(lf.text));
+  if(w.resets)p.push('重設 <b>'+esc(w.resets)+'</b>');
+  else if(w.stale&&w.sub)p.push(esc(w.sub));
+  if(!p.length&&O(q.light).text)p.push(esc(q.light.text));
+  return p.length?'<div class="rq '+esc(st)+'" title="'+esc(S(O(q.light).text))+'">'+p.map(function(x){return '<span>'+x+'</span>';}).join("")+'</div>':"";
+}
+function quotaRow(q,u,src){ // 額度那一排：各視窗、還能做多少、到重設前、燈號、換算率
+  q=O(q);var h="",tiles="";
+  A(q.windows).forEach(function(w){
+    tiles+='<div class="qt'+(w.stale?" stale":"")+'"><div class="kl">'+esc(w.label)+'</div><div class="kv">'+winVal(w)+'</div>'+
+      ((w.sub||w.resets)?'<div class="ks">'+esc(w.sub||("重設 "+w.resets))+'</div>':'')+'</div>';
+  });
+  var lf=O(q.left),fc=O(q.forecast);
+  if(lf.text)tiles+='<div class="qt w2"><div class="kl">還能做多少</div><div class="big">'+esc(lf.text)+'</div>'+(lf.sub?'<div class="ks">'+esc(lf.sub)+'</div>':'')+'</div>';
+  if(fc.text)tiles+='<div class="qt w2"><div class="kl">到重設前</div><div class="big" style="font-size:14.5px;font-weight:600">'+esc(fc.text)+'</div></div>';
+  if(tiles)h+='<div class="qgrid">'+tiles+'</div>';
+  var lt=O(q.light);
+  if(lt.text)h+='<div class="light '+esc(lt.state||"unknown")+'"><span class="dot d-'+esc(lt.state||"unknown")+'"></span><span>'+esc(lt.text)+'</span></div>';
+  if(O(q.rate).text)h+='<div class="dfoot">換算：'+esc(q.rate.text)+grTag(q.rate.grade)+'</div>';
+  if(!h)return "";
+  return '<div class="card"><h2>額度'+(src&&u?' <small>'+chtag(u)+(S(O(u.status).at)?'　資料 '+esc(S(u.status.at).slice(5,16)):'')+(isStale(u)?'　<span class="hot">資料過期</span>':'')+'</small>':'')+'</h2>'+h+'</div>';
+}
+function splitCard(q){ // 本週額度花在哪：一條分段的橫條＋每塊一行；倒推的那一塊畫斜紋
+  q=O(q);var rows=A(q.split);if(!rows.length)return "";
+  var g=S(O(q.rate).grade),val=function(r){return isN(r.usd)?r.usd:isN(r.pct)?r.pct:null;};
+  var tot=rows.reduce(function(a,r){var v=val(r);return a+(v!==null&&v>0?v:0);},0);
+  var col=function(i){return PALETTE[i%PALETTE.length];},der=function(r){return /^倒推/.test(S(r.note));};
+  var seg=tot>0?'<div class="seg">'+rows.map(function(r,i){var v=val(r);if(v===null||v<=0)return "";
+    return '<i class="'+(der(r)?"inf":"")+'" style="width:'+fv(v/tot*100)+'%;background-color:'+col(i)+'" title="'+esc(r.label)+'"></i>';}).join("")+'</div>':"";
+  var list=rows.map(function(r,i){
+    return '<div class="srow'+(der(r)?" der":"")+'"><span class="sw2'+(der(r)?" inf":"")+'" style="background-color:'+col(i)+'"></span><b style="font-weight:600">'+esc(r.label)+'</b>'+
+      '<span class="n">'+fU(r.usd)+'</span><span class="n p">'+fPG(r.pct,g)+'</span>'+(r.note?'<span class="nt" title="'+esc(r.note)+'">'+esc(r.note)+'</span>':'')+'</div>';}).join("");
+  return '<div class="card"><h2>本週額度花在哪'+(rows.some(der)?' <small>斜紋的那一塊是倒推的</small>':'')+'</h2>'+seg+list+'</div>';
+}
+function unitsCostCard(cus){
+  var h='<div class="card"><h2>各單位 <small>點一行看那一台的成本明細</small></h2><div class="crow hd"><span>單位</span><span class="n">本週</span><span class="n">約佔額度</span><span class="n">做完</span><span class="n">每件平均</span><span></span></div>';
+  cus.forEach(function(u){
+    var c=O(u.status.cost),w=O(c.week);
+    h+='<a class="crow" style="--c:'+uColor(u)+'" href="'+href("cost",u.key)+'"><span class="nm">'+chtag(u)+'<span class="wl">'+esc(u.business)+(w.label?'　'+esc(w.label):'')+'</span></span>'+
+      '<span class="n" data-l="本週"><b>'+fU(w.usd)+'</b></span><span class="n" data-l="約佔額度">'+fPG(w.pct,w.grade,w.range)+'</span>'+
+      '<span class="n" data-l="做完">'+(isN(w.done)?esc(w.done)+' 件':'<span class="nul">—</span>')+'</span>'+
+      '<span class="n" data-l="每件平均">'+fU(w.avg_usd)+'　'+fPG(w.avg_pct,w.grade)+'</span><span class="go">›</span></a>';
+  });
+  return h+'</div>';
+}
+function extrasTiles(ex){return A(ex).map(function(m){return '<div class="qt"><div class="kl">'+esc(m.label)+'</div><div class="kv" style="font-size:19px">'+esc(m.value)+'</div>'+(m.sub?'<div class="ks">'+esc(m.sub)+'</div>':'')+'</div>';}).join("");}
+function partBars(parts,g,color){
+  var mx=0;A(parts).forEach(function(p){if(isN(p.usd)&&p.usd>mx)mx=p.usd;});
+  return A(parts).map(function(p){var w=isN(p.usd)&&mx>0?Math.max(0,p.usd/mx*100):0;
+    return '<div class="pb" style="--c:'+color+'"><span>'+esc(p.label)+'</span><span class="bk"><i style="width:'+fv(w)+'%"></i></span><span class="n">'+fU(p.usd)+'</span><span class="n p">'+fPG(p.pct,g)+'</span></div>';}).join("");
+}
+var TRH=100; /* 走勢小長條最高幾像素 */
+function costSection(u,openId){
+  var c=O(O(u.status).cost),w=O(c.week),g=S(w.grade),uc=uColor(u),h="";
+  var tiles="";
+  if(c.week){
+    tiles+='<div class="qt"><div class="kl">本週</div><div class="kv">'+fU(w.usd)+'</div><div class="ks">約佔額度 '+fPG(w.pct,g,w.range)+'</div></div>';
+    if(isN(w.done))tiles+='<div class="qt"><div class="kl">本週做完</div><div class="kv">'+esc(w.done)+' <small style="font-size:14px">件</small></div></div>';
+    tiles+='<div class="qt"><div class="kl">每件平均</div><div class="kv">'+fU(w.avg_usd)+'</div><div class="ks">約佔額度 '+fPG(w.avg_pct,g)+'</div></div>';
+  }
+  tiles+=extrasTiles(c.extras);
+  if(tiles)h+='<div class="ctiles">'+tiles+'</div>';
+  var items=A(c.items),pts=A(c.parts),left="",right="";
+  if(pts.length)left='<div class="ch3">本週花在哪一段</div>'+partBars(pts,g,uc);
+  var tr=items.slice().reverse().filter(function(it){return isN(it.usd);});
+  if(tr.length>=2){
+    var mx=0;tr.forEach(function(it){if(it.usd>mx)mx=it.usd;});
+    right='<div class="ch3">最近 '+tr.length+' 件各花多少 <small>舊的在左</small></div><div class="trend" style="--c:'+uc+'">'+tr.map(function(it){
+      return '<div title="'+esc((it.title||it.id)+"："+(f2(it.usd)===null?"":"US$"+f2(it.usd)))+'"><b>'+esc(f2(it.usd))+'</b><i style="height:'+fv(mx>0?Math.max(2,it.usd/mx*TRH):2)+'px"></i><span>'+esc(it.id||clip(it.title,8))+'</span></div>';}).join("")+'</div>';
+  }
+  if(left||right)h+='<div class="cgrid">'+(left?'<div>'+left+'</div>':'')+(right?'<div>'+right+'</div>':'')+'</div>';
+  if(items.length){
+    h+='<div class="ch3" style="margin-top:6px">最近幾件 <small>新的在上；點一件看花在哪一段</small></div>'+items.map(function(it){
+      var k="c|"+u.key+"|"+(it.id||it.title),op=UI.open[k]!==undefined?UI.open[k]:(!!openId&&openId===it.id);
+      return '<details class="citem" data-k="'+esc(k)+'"'+(op?" open":"")+'><summary><span class="t">'+esc(it.title||it.id)+(it.when?'<span class="w">'+esc(it.when)+'</span>':'')+'</span>'+
+        '<span class="n"><b>'+fU(it.usd)+'</b></span><span class="n p">'+fPG(it.pct,g)+'</span></summary>'+
+        '<div class="body">'+(A(it.parts).length?partBars(it.parts,g,uc):'<div class="dtext">沒有分段的資料</div>')+'</div></details>';}).join("");
+  }
+  if(!h)return "";
+  return '<div class="card">'+(w.label?'<h2>'+esc(w.label)+'</h2>':'')+h+'</div>';
+}
+function costEntry(u){ // 單位頁上的「成本」入口：一行摘要，點進子頁
+  var w=O(O(u.status).cost.week),sm=[];
+  if(u.status.cost.week){sm.push('本週 '+fU(w.usd));sm.push('約佔額度 '+fPG(w.pct,w.grade,w.range));sm.push('每件平均 '+fU(w.avg_usd));}
+  return '<a class="entry" style="--c:'+uColor(u)+'" href="'+href("cost",u.key)+'"><span>成本'+(sm.length?'<span class="esum">'+sm.join('　')+'</span>':'')+'</span><span class="go">看成本 →</span></a>';
+}
+function pCost(r){ // 一台的成本子頁（status.json 的 cost）
+  var u=uByKey(r.a);
+  if(!u)return back("回首頁","#/")+'<div class="empty">沒有這一台</div>';
+  var to=href("unit",u.key);
+  if(!O(u.status).cost)return back("回"+uName(u),to)+'<div class="empty">這一台沒有成本資料</div>';
+  var h=back("回"+uName(u),to)+'<div class="crumb">首頁　›　'+esc(u.business)+'事業　›　'+esc(uName(u))+'　›　<b>成本</b></div>';
+  h+='<div class="ttl">成本<small>'+chtag(u)+'</small></div><br>';
+  return h+(costSection(u,r.b)||'<div class="empty">這一台沒有成本資料</div>');
 }
 
 /* ---------- 數據子頁：通用區塊的繪圖（純 SVG 字串，不認得任何事業；格式見 FORMAT.md 的 data） ---------- */
@@ -837,7 +1057,7 @@ function render(){
   if(MODE==="needcfg"){app.innerHTML='<div class="login"><h2>還沒設定</h2><p>請用「設定連結」打開一次（網址後面帶 #u=…&k=…），之後只要輸入帳號密碼。</p></div>';return;}
   if(!SNAP){app.innerHTML='<div class="login"><h2>公司看板</h2><p>'+esc(ERR||"讀取中…")+'</p></div>';return;}
   var body="";
-  var fn={home:pHome,todo:pTodo,item:pItem,biz:pBiz,unit:pUnit,list:pList,data:pData,res:pRes}[r.name]||pHome;
+  var fn={home:pHome,todo:pTodo,item:pItem,biz:pBiz,unit:pUnit,list:pList,data:pData,cost:pCost,res:pRes}[r.name]||pHome;
   body=safe(function(){return fn(r);},'<div class="note bad">這一頁畫不出來，請回首頁。</div>');
   var note=ERR?'<div class="note bad">'+esc(ERR)+'</div>':"";
   var y=window.scrollY;
