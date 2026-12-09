@@ -249,6 +249,67 @@ details summary{cursor:pointer;color:var(--accent);font-size:13px;padding:4px 0}
 .sw{border:1px solid var(--line);border-radius:99px;padding:2px 13px;font-size:13.5px;background:var(--card);color:var(--sub)}
 .sw.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
 @media (max-width:900px){.dgrid{grid-template-columns:1fr}}
+/* ---------- 數據：一個畫面看完的籤（tab.fit，目前是頻道趨勢、短片） ---------- */
+body.fit header .bar{padding:6px 20px}
+body.fit main{padding:8px 20px 10px}
+body.fit .dtabs{margin:4px 0 8px}
+body.fit .card{margin-bottom:10px;padding:12px 16px}
+.toprow{display:flex;align-items:center;gap:4px 14px;margin:0 0 4px;flex-wrap:wrap}
+.toprow .backbar{margin:0}
+.toprow .back{min-height:0;padding:3px 12px 3px 10px;font-size:14px}
+.toprow .ttl{margin:0;font-size:22px}
+.toprow .crumb{margin-left:auto}
+.lg2{display:flex;gap:4px 22px;flex-wrap:wrap;font-size:14px;margin:0 0 8px;align-items:center}
+.lg2 i{display:inline-block;width:26px;height:0;border-top:3px solid;vertical-align:middle;margin-right:7px}
+.cds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cdc{border:1px solid var(--line);border-radius:12px;padding:10px 14px 4px;background:var(--card);min-width:0}
+.cdc .kl{font-size:13.5px;color:var(--sub)}
+.cdc .kl b{color:var(--ink);font-size:15px}
+.cdc .cn{min-height:62px;display:flex;gap:2px 18px;align-items:baseline;flex-wrap:wrap;margin:2px 0}
+.cdc .cn span{font-size:14px;display:inline-flex;align-items:baseline;gap:6px}
+.cdc .cn i{display:inline-block;width:16px;border-top:3px solid;align-self:center}
+.cdc .cn b{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.cdc .cn .th b{font-size:17px;font-weight:600}
+.m2{display:grid;grid-template-columns:55fr 45fr;gap:14px;align-items:stretch}
+.m2>.card{margin:0;display:flex;flex-direction:column;min-width:0}
+.m2 h2{margin:0 0 6px;font-size:17px}
+.mr{display:grid;grid-template-columns:var(--g);gap:0 8px;align-items:center;padding:0 8px;border-bottom:1px solid var(--line);font-size:14.5px;min-height:54px;cursor:pointer}
+.mr.hd{min-height:0;padding:5px 8px;font-size:13px;color:var(--sub);font-weight:600;cursor:default;align-items:end;line-height:1.35}
+.mr.on{background:#f6e9d9;box-shadow:inset 4px 0 0 var(--c,var(--accent))}
+.mr .n{text-align:right;font-variant-numeric:tabular-nums}
+.mr .id{font-weight:700}
+.mr .cl{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;font-size:14px}
+.mr .pc{color:var(--sub);font-size:12.5px;margin-left:4px}
+.mr .mini{font-size:12px;color:var(--sub);font-weight:400}
+.mpg{display:flex;justify-content:center;gap:22px;align-items:center;font-size:14px;color:var(--sub);padding:9px 0 0;margin-top:auto}
+.mpg button{border:0;background:none;color:var(--accent);font-weight:600;padding:2px 6px}
+.mpg button[disabled]{color:var(--off);cursor:default}
+.rh{padding:0 0 8px;border-bottom:1px solid var(--line);margin-bottom:2px}
+.rh .a{font-size:16px;font-weight:700}
+.rh .b{font-size:13px;color:var(--sub);margin-top:1px}
+.rh .b span+span{margin-left:14px}
+.rh .b b{color:var(--ink);font-size:14px;margin-left:4px}
+.rl{overflow-y:auto;min-height:0}
+.sh{display:grid;grid-template-columns:var(--g);gap:10px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sh.hd{font-size:13px;color:var(--sub);font-weight:600;padding:5px 0;align-items:center}
+.sh .id{font-weight:700;line-height:1.3}
+.sh .id small{display:block;font-weight:400;color:var(--sub);font-size:12px}
+.sh .cl{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.5}
+.sh .n{text-align:right;font-variant-numeric:tabular-nums}
+.rf{padding-top:8px;font-size:14px;line-height:1.55;margin-top:auto}
+.rf small{display:block;color:var(--sub);font-size:12.5px}
+.rf b{font-size:15px}
+@media (max-width:900px){.cds{grid-template-columns:1fr}.m2{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .mr{grid-template-columns:repeat(4,minmax(0,1fr));padding:8px;gap:2px 8px}
+  .mr.hd{display:none}
+  .mr>*:nth-child(1){grid-column:1}.mr>*:nth-child(2){grid-column:2/-1}
+  .mr>*[data-l]::before{content:attr(data-l);display:block;color:var(--sub);font-size:12px;font-weight:400}
+  .mr .n{text-align:left}
+  .sh{grid-template-columns:54px minmax(0,1fr) 52px 52px}
+  .sh .cl{-webkit-line-clamp:unset!important;display:block}
+  .toprow .crumb{margin-left:0;flex-basis:100%}
+}
 @media (max-width:640px){
   .dtab{display:table}.dtab thead{display:table-header-group}.dtab tbody{display:table-row-group}
   .dtab tr{display:table-row;border:0;padding:0;margin:0;background:none}
@@ -347,7 +408,7 @@ a.crow:hover{background:var(--soft)}
 "use strict";
 var LS="cb-";
 var SNAP=null, SNAPAT="", MODE="", CFG=null, TOK=null, ERR="", NOW_ERR="";
-var UI={choice:{},open:{},hb:{},from:"",toasts:[],pressing:{},seq:0,lastSig:""};
+var UI={choice:{},open:{},hb:{},ms:{},mp:{},from:"",toasts:[],pressing:{},seq:0,lastSig:""};
 var PALETTE=["#2f6fb3","#b4652a","#2e7d64","#8a4f9e","#9a7b1f","#4a5d8f","#a8453f","#3f7f8f"];
 
 /* ---------- 小工具 ---------- */
@@ -521,7 +582,6 @@ function pHome(){
   if(res.n) rl.push('本週用量等價 <b>US$'+fmtNum(res.eq)+'</b>');
   if(res.n) rl.push('本週現金 <b>US$'+fmtNum(res.cash)+'</b>');
   if(mc.main_free_gb!=null) rl.push((mc.main_name||"主")+' 槽剩 <b>'+fmtNum(mc.main_free_gb)+' GB</b>');
-  if(mc.backup_free_gb!=null) rl.push('備份碟剩 <b>'+fmtNum(mc.backup_free_gb)+' GB</b>');
   rl.push('<a class="go" href="#/res">資源與成本 →</a>');
   var hq=safe(homeQuota,"");
   if(hq)rl.unshift(hq);
@@ -631,6 +691,8 @@ function pUnit(r){
       }
       return '<div class="slot"><div class="h"><i class="sq '+esc(sl.state)+'"></i><b>'+esc(sl.when)+'</b>'+(sl.id?'<span>'+esc(sl.id)+'</span>':'')+(sl.title?'<span>'+esc(sl.title)+'</span>':'')+'</div>'+(sl.about?'<div class="about">'+esc(clip(sl.about,60))+'</div>':'')+(sl.text?'<div>'+esc(sl.text)+'</div>':'')+sh+'</div>';}).join("")+'</div>';
   }
+  var sh=st.shorts;
+  if(sh&&A(sh.groups).length) h+=safe(function(){return shortsCard(u,sh);},"");
   var w=st.works;
   if(w&&A(w.rows).length){
     var cols=A(w.columns);
@@ -643,6 +705,15 @@ function pUnit(r){
   if(se.length) blocks+='<div class="card"><h2>這一台的設定</h2><div class="cfg">'+se.map(function(e){return (e.label?'<span>'+esc(e.label)+'</span>':'')+esc(e.text);}).join("<br>")+'</div></div>';
   if(blocks) h+='<div class="row r12">'+blocks+'</div>';
   return h;
+}
+function shortsCard(u,sh){ // 單位頁：每個來源底下掛著的衍生項目（status.json 的 shorts）；放行鈕在上面「等你決定」那一件，這裡只指過去
+  return '<div class="card"><h2>'+esc(sh.label)+(sh.cost_text?' <small>'+esc(sh.cost_text)+'</small>':'')+'</h2>'+sh.groups.map(function(g){
+    return '<div class="ch3" style="margin:6px 0 4px">'+esc(g.label)+'</div>'+g.rows.map(function(r){
+      var go=r.pending?'<a class="link" href="'+href("item",u.key,r.pending)+'">去放行 →</a>':"";
+      return '<div class="slot"><div class="h"><i class="sq '+esc(r.state)+'"></i><b>'+esc(r.id)+'</b><span>'+esc(r.title)+'</span><span>'+esc(r.channel_name)+'</span></div>'+
+        '<div>'+esc(r.text)+(r.station?'（'+esc(r.station)+'）':'')+'</div>'+
+        '<div class="about">'+esc(r.public_text)+(r.cost_text?'　'+esc(r.cost_text):'')+(r.url?'　'+ext(r.url,r.url_label||"打開"):'')+(go?'　'+go:'')+'</div>'+
+        (r.film_file?'<div class="about">'+esc(r.film_file)+'</div>':'')+'</div>';}).join("");}).join("")+'</div>';
 }
 function pList(r){ // 單位頁上某一個「明細」的子頁（status.json 的 lists）
   var u=uByKey(r.a);
@@ -665,8 +736,7 @@ function pRes(){
   if(qu)h+=safe(function(){return quotaRow(qu.status.quota,qu,true)+splitCard(qu.status.quota);},"");
   if(cus.length)h+=safe(function(){return unitsCostCard(cus);},"");
   var ex=cus.filter(function(u){return A(u.status.cost.extras).length;});
-  var disk=(mc.main_free_gb!=null?'<div class="qt"><div class="kl">'+esc(mc.main_name||"主")+' 槽剩</div><div class="kv" style="font-size:19px">'+fmtNum(mc.main_free_gb)+' GB</div>'+(mc.main_total_gb?'<div class="ks">共 '+fmtNum(mc.main_total_gb)+' GB</div>':'')+'</div>':'')+
-    (mc.backup_free_gb!=null?'<div class="qt"><div class="kl">備份碟剩</div><div class="kv" style="font-size:19px">'+fmtNum(mc.backup_free_gb)+' GB</div></div>':'');
+  var disk=(mc.main_free_gb!=null?'<div class="qt"><div class="kl">'+esc(mc.main_name||"主")+' 槽剩</div><div class="kv" style="font-size:19px">'+fmtNum(mc.main_free_gb)+' GB</div>'+(mc.main_total_gb?'<div class="ks">共 '+fmtNum(mc.main_total_gb)+' GB</div>':'')+'</div>':'');
   var old=units().filter(function(x){return x.has_data&&x.status&&x.status.usage&&!x.status.cost;});
   if(ex.length||disk||old.length){
     h+='<div class="card"><h2>其他</h2>';
@@ -683,8 +753,7 @@ function pResOld(){ // 沒有任何單位寫 cost／quota 時照舊畫（只有 
   var h=back("回首頁","#/")+'<div class="sec">資源與成本</div>';
   h+='<div class="row r6"><div class="card"><div class="kl">本週用量（等價）</div><div class="kv">'+(u.n?'US$'+fmtNum(u.eq):'—')+'</div><div class="ks">'+u.n+' 個單位有回報'+(u.missing?'，'+u.missing+' 個沒寫':'')+'</div></div>'+
     '<div class="card"><div class="kl">本週現金</div><div class="kv">'+(u.n?'US$'+fmtNum(u.cash):'—')+'</div></div>'+
-    (mc.main_free_gb!=null?'<div class="card"><div class="kl">'+esc(mc.main_name||"主")+' 槽剩</div><div class="kv">'+fmtNum(mc.main_free_gb)+' <small>GB</small></div>'+(mc.main_total_gb?'<div class="ks">共 '+fmtNum(mc.main_total_gb)+' GB</div>':'')+'</div>':'')+
-    (mc.backup_free_gb!=null?'<div class="card"><div class="kl">備份碟剩</div><div class="kv">'+fmtNum(mc.backup_free_gb)+' <small>GB</small></div></div>':'')+'</div>';
+    (mc.main_free_gb!=null?'<div class="card"><div class="kl">'+esc(mc.main_name||"主")+' 槽剩</div><div class="kv">'+fmtNum(mc.main_free_gb)+' <small>GB</small></div>'+(mc.main_total_gb?'<div class="ks">共 '+fmtNum(mc.main_total_gb)+' GB</div>':'')+'</div>':'')+'</div>';
   var rows=units().filter(function(x){return x.has_data&&x.status&&x.status.usage;});
   h+='<div class="card"><h2>逐台列出</h2>'+(rows.length?rows.map(function(x){var us=x.status.usage;
     return '<div class="alert"><div>'+chtag(x)+'　<small style="display:inline">'+esc(x.business)+'</small><div>'+esc(us.text||"")+'</div>'+
@@ -981,7 +1050,7 @@ function dBars(b,uc,half){
   items.forEach(function(it){if(it.sub){subL=Math.max(subL,tw(it.sub,10)>bw*1.05?Math.min(4,it.sub.split(" ").length):1);}});
   var B=20+subL*12;
   var sy=function(v){return H1-B-(H1-T-B)*(v-y.min)/(y.max-y.min);};
-  var ln=b.line,H2=ln?122:0,H=H1+H2,g=svgO(W,H);
+  var H=H1,g=svgO(W,H);
   tickList(y).forEach(function(t){g+=sL(L,sy(t.v),W-R,sy(t.v),t.v===0?"#d8d2c6":"#eee9e0")+sT(L-6,sy(t.v)+4,t.label,11.5,{a:"end",c:"s"});});
   items.forEach(function(it,i){
     if(it.value==null)return;
@@ -999,16 +1068,64 @@ function dBars(b,uc,half){
     if(it.sub){var parts=tw(it.sub,10)>bw*1.05?it.sub.split(" ").slice(0,4):[it.sub];parts.forEach(function(p,k){g+=sT(cx(i),by+26+k*11,p,10,{a:"middle",st:"fill:#8a4a14"});});}
   });
   fl.forEach(function(f){var yy=6+f.row*14;g+='<path d="M'+fv(cx(f.i))+' '+(yy+12)+' l-4 -7 l8 0 z" fill="#8a4a14"/>'+sT(f.x,yy+4,items[f.i].flag,11,{a:"middle",w:700,st:"fill:#8a4a14"});});
-  if(b.ref){var ry=sy(b.ref.value);g+=sL(L,ry,W-R,ry,INK,2,"6 4")+sT(L+4,ry-6,b.ref.label,12,{w:700});}
-  if(ln){
-    var t0=H1+18,t1=H1+H2-10,ly=ln.y,s2=function(v){return t1-(t1-t0)*(v-ly.min)/(ly.max-ly.min);};
-    tickList(ly).forEach(function(t){g+=sL(L,s2(t.v),W-R,s2(t.v),"#eee9e0")+sT(L-6,s2(t.v)+4,t.label,11.5,{a:"end",c:"s"});});
-    g+=sT(L+2,H1+10,ln.label,11.5,{c:"s"});
-    g+='<polyline fill="none" stroke="'+(uc||"#b0672a")+'" stroke-width="2.5" points="'+ln.points.map(function(v,i){return fv(cx(i))+","+fv(s2(v));}).join(" ")+'"/>';
-    ln.points.forEach(function(v,i){g+='<circle cx="'+fv(cx(i))+'" cy="'+fv(s2(v))+'" r="3" fill="'+(uc||"#b0672a")+'"/>';if(v>=2)g+=sT(cx(i),s2(v)-7,String(v),11.5,{a:"middle",w:700});});
-    if(ln.ref){var r2=s2(ln.ref.value);g+=sL(L,r2,W-R,r2,INK,2,"6 4")+sT(L+4,r2-5,ln.ref.label,11.5,{w:700});}
-  }
+  if(b.ref){var ry=sy(b.ref.value);g+=sL(L,ry,W-R,ry,INK,2,"6 4")+(b.ref.label?sT(L+4,ry-6,b.ref.label,12,{w:700}):"");}
   return g+'</svg>';
+}
+
+/* cards（幾張並排的小卡：卡頭幾個數字、卡身多條走勢線；圖例整塊只出現一次） */
+function dMini(ch){
+  var W=392,H=232,L=40,R=8,T=8,B=22,y=O(ch.y),ls=A(ch.lines),n=ls.length?ls[0].points.length:0;
+  if(!ls.length||n<2||y.max==null)return "";
+  var sx=function(i){return L+(W-L-R)*i/(n-1);},sy=function(v){return H-B-(H-T-B)*(v-y.min)/(y.max-y.min);};
+  var g=svgO(W,H);
+  tickList(y).forEach(function(t){g+=sL(L,sy(t.v),W-R,sy(t.v),t.v===y.min?"#d8d2c6":"#eee9e0")+sT(L-6,sy(t.v)+4,t.label,11.5,{a:"end",c:"s"});});
+  A(ch.labels).forEach(function(a){g+=sT(sx(a.i),H-6,a.label,11.5,{a:a.i===0?"start":a.i===n-1?"end":"middle",c:"s"});});
+  ls.forEach(function(l){g+='<polyline fill="none" stroke="'+(l.color||INK)+'" stroke-width="'+l.width+'" stroke-linejoin="round" stroke-linecap="round" points="'+l.points.map(function(v,i){return fv(sx(i))+","+fv(sy(v));}).join(" ")+'"/>';});
+  return g+'</svg>';
+}
+function dCards(b){
+  var h="",lg=A(b.legend);
+  if(lg.length)h+='<div class="lg2">'+lg.map(function(g){return '<span><i style="border-color:'+(g.color||"#999")+(g.thin?';border-top-width:1.5px':'')+'"></i>'+esc(g.label)+'</span>';}).join("")+'</div>';
+  return h+'<div class="cds">'+A(b.cards).map(function(c){
+    return '<div class="cdc"><div class="kl"><b>'+esc(c.title)+'</b>'+(c.sub?'　'+esc(c.sub):'')+'</div><div class="cn">'+
+      A(c.nums).map(function(n){return '<span class="'+(n.thin?"th":"")+'"><i style="border-color:'+(n.color||"#999")+(n.thin?';border-top-width:1.5px':'')+'"></i>'+esc(n.label)+'<b>'+esc(n.value)+'</b></span>';}).join("")+'</div>'+dMini(O(c.chart))+'</div>';
+  }).join("")+'</div>';
+}
+
+/* master（左邊一列一件、固定每頁幾列可翻頁，右邊是選中那一列的明細） */
+function mCell(c,col,i,lab){
+  c=O(typeof c==="string"?{text:c}:c);
+  var cls=[];if(col.num)cls.push("n");if(col.id)cls.push("id");
+  var t=esc(S(c.text)).replace(/\n/g,"<br>");
+  if(col.clamp)t='<div class="cl" style="-webkit-line-clamp:'+col.clamp+'">'+t+'</div>';
+  if(c.pc)t+='<span class="pc">'+esc(c.pc)+'</span>';
+  if(c.sub)t+=(col.id?'<small>'+esc(c.sub)+'</small>':'<div class="mini">'+esc(c.sub)+'</div>');
+  return '<div class="'+cls.join(" ")+'"'+(lab?' data-l="'+esc(lab)+'"':"")+'>'+t+'</div>';
+}
+function mTpl(cols){return cols.map(function(c){return c.w?c.w+"px":"minmax(0,1fr)";}).join(" ");}
+function dMaster(b,k,uc){
+  var cols=A(b.columns),rows=A(b.rows),ic=A(b.item_columns);
+  var head='<h2>'+esc(b.title||"")+(b.small?' <small>'+esc(b.small)+'</small>':"")+'</h2>';
+  if(!rows.length)return '<div class="card dblk">'+head+'<div class="dtext">'+esc(b.empty||"還沒有資料")+'</div></div>';
+  var per=b.per||8,pages=Math.max(1,Math.ceil(rows.length/per));
+  var sel=UI.ms[k]!=null?UI.ms[k]:(b.selected||0);if(sel<0||sel>=rows.length)sel=0;
+  var pg=UI.mp[k]!=null?UI.mp[k]:Math.floor(sel/per);pg=Math.max(0,Math.min(pages-1,pg));
+  var tpl=mTpl(cols),st=' style="--g:'+tpl+';--c:'+(uc||"#1f4e79")+'"';
+  var l='<div class="card">'+head+'<div class="mr hd"'+st+'>'+cols.map(function(c){return mCell(c.label,{num:c.num},0);}).join("")+'</div>';
+  rows.slice(pg*per,pg*per+per).forEach(function(r,j){
+    var i=pg*per+j;
+    l+='<div class="mr'+(i===sel?" on":"")+'"'+st+' data-act="msel" data-k="'+esc(k)+'" data-i="'+i+'">'+A(r.cells).map(function(c,ci){return mCell(c,O(cols[ci]),ci,ci>1?S(O(cols[ci]).label).replace(/\n/g,""):"");}).join("")+'</div>';
+  });
+  if(pages>1)l+='<div class="mpg"><button data-act="mpg" data-k="'+esc(k)+'" data-p="'+(pg-1)+'"'+(pg<=0?" disabled":"")+'>‹ 較新</button><span>第 '+(pg+1)+'／'+pages+' 頁</span><button data-act="mpg" data-k="'+esc(k)+'" data-p="'+(pg+1)+'"'+(pg>=pages-1?" disabled":"")+'>較早 ›</button></div>';
+  l+='</div>';
+  var d=O(rows[sel].detail),ft=O(d.foot),itpl=' style="--g:'+mTpl(ic)+'"';
+  var rt='<div class="card"><div class="rh"><div class="a">'+esc(d.title)+'</div><div class="b">'+A(d.sub).map(function(p){return '<span>'+esc(p.text)+(p.bold?'<b>'+esc(p.bold)+'</b>':"")+'</span>';}).join("")+'</div></div>';
+  rt+='<div class="sh hd"'+itpl+'>'+ic.map(function(c){return mCell(c.label,{num:c.num},0);}).join("")+'</div><div class="rl">';
+  A(d.items).forEach(function(it){rt+='<div class="sh"'+itpl+'>'+A(it.cells).map(function(c,ci){return mCell(c,O(ic[ci]),ci,"");}).join("")+'</div>';});
+  rt+='</div>';
+  if(ft.text||ft.bold)rt+='<div class="rf">'+esc(ft.text)+(ft.bold?'<b>'+esc(ft.bold)+'</b>':"")+(ft.sub?'<small>'+esc(ft.sub)+'</small>':"")+'</div>';
+  rt+='</div>';
+  return '<div class="m2">'+l+rt+'</div>';
 }
 
 function dBody(b,k,uc,half){
@@ -1019,26 +1136,30 @@ function dBody(b,k,uc,half){
   else if(b.type==="lines")h=dLines(b,uc);
   else if(b.type==="stack")h=dStack(b);
   else if(b.type==="bars")h=dBars(b,uc,half);
+  else if(b.type==="cards")h=dCards(b);
   else if(b.type==="note")h='<div class="dtext">'+esc(b.text)+'</div>';
   return h;
 }
 function dBlock(b,k,uc){
+  if(b.type==="master")return safe(function(){return dMaster(b,k,uc);},'<div class="card dblk"><div class="dtext">這一張畫不出來</div></div>');
   var inner="";
   if(b.type==="multi")inner=A(b.parts).map(function(p,i){return safe(function(){return dBody(p,k+"."+i,uc,b.half);},"");}).join("");
   else inner=safe(function(){return dBody(b,k,uc,b.half);},'<div class="dtext">這一張畫不出來</div>');
   var dash=b.type==="note"?" dashed":"";
   return '<div class="card dblk'+dash+'">'+(b.title?'<h2>'+esc(b.title)+'</h2>':"")+(b.ask?'<div class="dask">'+esc(b.ask)+'</div>':"")+inner+(b.foot?'<div class="dfoot">'+esc(b.foot)+'</div>':"")+'</div>';
 }
+var FIT=false;
 function pData(r){
   var u=uByKey(r.a);
   if(!u)return back("回首頁","#/")+'<div class="empty">沒有這一台</div>';
   var to=href("unit",u.key),d=O(O(u.status).data),tabs=A(d.tabs);
   if(!tabs.length)return back("回"+uName(u),to)+'<div class="empty">這一台還沒有數據</div>';
   var tab=tabs.filter(function(t){return t.id===r.b;})[0]||tabs[0],uc=uColor(u);
-  var h=back("回"+uName(u),to)+'<div class="crumb">首頁　›　'+esc(u.business)+'事業　›　'+esc(uName(u))+'　›　<b>'+esc(d.label||"數據")+'</b></div>';
-  h+='<div class="ttl">'+esc(d.label||"數據")+'<small>'+esc(uName(u))+'</small></div>';
+  FIT=tab.fit===true;
+  var cr='<div class="crumb">首頁　›　'+esc(u.business)+'事業　›　'+esc(uName(u))+'　›　<b>'+esc(d.label||"數據")+'</b></div>',tt='<div class="ttl">'+esc(d.label||"數據")+'<small>'+esc(uName(u))+'</small></div>';
+  var h=FIT?'<div class="toprow">'+back("回"+uName(u),to)+tt+cr+'</div>':back("回"+uName(u),to)+cr+tt;
   h+='<div class="dtabs" style="--c:'+uc+'">'+tabs.map(function(t){return '<a href="'+href("data",u.key,t.id)+'" class="'+(t===tab?"on":"")+'">'+esc(t.label)+'</a>';}).join("")+'</div>';
-  if(d.note)h+='<div class="dnote">'+esc(d.note)+'</div>';
+  if(d.note&&!FIT)h+='<div class="dnote">'+esc(d.note)+'</div>';
   var bl=A(tab.blocks),i=0;
   while(i<bl.length){
     if(bl[i].half){
@@ -1056,9 +1177,10 @@ function render(){
   if(MODE==="supabase"&&!TOK){app.innerHTML=loginHtml();wireLogin();return;}
   if(MODE==="needcfg"){app.innerHTML='<div class="login"><h2>還沒設定</h2><p>請用「設定連結」打開一次（網址後面帶 #u=…&k=…），之後只要輸入帳號密碼。</p></div>';return;}
   if(!SNAP){app.innerHTML='<div class="login"><h2>公司看板</h2><p>'+esc(ERR||"讀取中…")+'</p></div>';return;}
-  var body="";
+  var body="";FIT=false;
   var fn={home:pHome,todo:pTodo,item:pItem,biz:pBiz,unit:pUnit,list:pList,data:pData,cost:pCost,res:pRes}[r.name]||pHome;
   body=safe(function(){return fn(r);},'<div class="note bad">這一頁畫不出來，請回首頁。</div>');
+  document.body.classList.toggle("fit",FIT);
   var note=ERR?'<div class="note bad">'+esc(ERR)+'</div>':"";
   var y=window.scrollY;
   app.innerHTML=header(r)+'<main>'+note+body+'</main>';
@@ -1184,6 +1306,8 @@ document.addEventListener("click",function(e){
   else if(a==="logout"){saveTok(null);SNAP=null;render();}
   else if(a==="x"){dropToast(+el.getAttribute("data-id"));}
   else if(a==="hb"){UI.hb[el.getAttribute("data-k")]=el.getAttribute("data-s");render();}
+  else if(a==="msel"){UI.ms[el.getAttribute("data-k")]=+el.getAttribute("data-i");render();}
+  else if(a==="mpg"){if(!el.disabled){UI.mp[el.getAttribute("data-k")]=+el.getAttribute("data-p");render();}}
   else if(a==="zoom"){openZoom(el.getAttribute("src"));}
   else if(a==="unzoom"){if(history.state&&history.state.z)history.back();else closeZoom();}
 });
