@@ -160,6 +160,9 @@ details summary{cursor:pointer;color:var(--accent);font-size:13px;padding:4px 0}
 .item .opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;background:var(--card)}
 .item .opt.on{border-color:var(--accent);background:var(--me-bg)}
 .item .opt input{margin-top:5px}
+.item .edit{display:block;margin:14px 0}
+.item .edit textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px;font:inherit;font-size:16px;line-height:1.6;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:10px;resize:vertical}
+.item .edit textarea:focus{outline:none;border-color:var(--accent)}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .btn{min-height:48px;padding:0 22px;border-radius:10px;border:1.5px solid var(--accent);background:var(--card);color:var(--accent);font-weight:700;font-size:16px}
 .btn.primary{background:var(--accent);color:#fff}
@@ -408,7 +411,8 @@ a.crow:hover{background:var(--soft)}
 "use strict";
 var LS="cb-";
 var SNAP=null, SNAPAT="", MODE="", CFG=null, TOK=null, ERR="", NOW_ERR="";
-var UI={choice:{},open:{},hb:{},ms:{},mp:{},from:"",toasts:[],pressing:{},seq:0,lastSig:""};
+var DIRTY=false;   /* 打字中跳過了一次重畫 */
+var UI={choice:{},edit:{},open:{},hb:{},ms:{},mp:{},from:"",toasts:[],pressing:{},seq:0,lastSig:""};
 var PALETTE=["#2f6fb3","#b4652a","#2e7d64","#8a4f9e","#9a7b1f","#4a5d8f","#a8453f","#3f7f8f"];
 
 /* ---------- 小工具 ---------- */
@@ -611,6 +615,10 @@ function pItem(r){
     if(!sel||!ch.options.some(function(o){return o.key===sel;})) sel=ch.options[0].key;
     h+='<div class="opts">'+(ch.label?'<div class="kl">'+esc(ch.label)+'（選一個）</div>':'')+ch.options.map(function(o){
       return '<label class="opt'+(o.key===sel?" on":"")+'"><input type="radio" name="ch" value="'+esc(o.key)+'"'+(o.key===sel?" checked":"")+' data-act="choose"><span>'+esc(o.text)+'</span></label>';}).join("")+'</div>';
+  }
+  if(p.edit){
+    var ev=UI.edit[key]==null?S(p.edit.value):UI.edit[key];
+    h+='<label class="edit"><span class="kl">'+esc(p.edit.label||"文字")+'</span><textarea data-act="edit" rows="4" maxlength="'+(+p.edit.max||1000)+'">'+esc(ev)+'</textarea></label>';
   }
   if(p.details&&A(p.details.lines).length) h+='<details data-k="'+esc(key)+'"'+(UI.open[key]?" open":"")+'><summary>'+esc(p.details.label)+'</summary><ul>'+p.details.lines.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul></details>';
   var busy=!!UI.pressing[key];
@@ -1172,7 +1180,9 @@ function pData(r){
 
 /* ---------- 畫出來 ---------- */
 function render(){
-  var app=document.getElementById("app"),r=route();
+  var app=document.getElementById("app"),r=route(),ae=document.activeElement;
+  if(ae&&ae.getAttribute&&ae.getAttribute("data-act")==="edit"&&UI.lastSig===r.hash){DIRTY=true;return;}   /* 正在打字：不重畫，免得注音打到一半被清掉；離開輸入框後下一次更新再畫 */
+  DIRTY=false;
   if(r.name!=="item") UI.from=r.hash;
   if(MODE==="supabase"&&!TOK){app.innerHTML=loginHtml();wireLogin();return;}
   if(MODE==="needcfg"){app.innerHTML='<div class="login"><h2>還沒設定</h2><p>請用「設定連結」打開一次（網址後面帶 #u=…&k=…），之後只要輸入帳號密碼。</p></div>';return;}
@@ -1214,14 +1224,14 @@ function doPress(bkey){
   var key=p._u.key+"|"+p.id;
   if(UI.pressing[key])return;
   var btn=A(p.buttons).filter(function(b){return b.key===bkey;})[0];if(!btn)return;
-  var choice=p.choose&&A(p.choose.options).length?(UI.choice[key]&&p.choose.options.some(function(o){return o.key===UI.choice[key];})?UI.choice[key]:p.choose.options[0].key):"";
+  var choice=p.choose&&A(p.choose.options).length?(UI.choice[key]&&p.choose.options.some(function(o){return o.key===UI.choice[key];})?UI.choice[key]:p.choose.options[0].key):p.edit?(UI.edit[key]==null?S(p.edit.value):UI.edit[key]):"";
   UI.pressing[key]=true;
   var t=toast("已送出：「"+p.title+"」，"+(MODE==="local"?"等收件指令回覆…":"本機還沒收到…"),"");
   var back_=UI.from&&UI.from.indexOf("#/item")!==0?UI.from:"#/todo";
   location.replace(back_);
   var failLink=location.pathname+itemHref(p);
   var done=function(res){
-    delete UI.pressing[key];
+    delete UI.pressing[key];if(res.ok)delete UI.edit[key];
     setToast(t,(p.title?"「"+p.title+"」：":"")+res.text,res.ok?"ok":"bad",res.ok?"":itemHref(p));
     refresh(true);
   };
@@ -1284,7 +1294,7 @@ function sigOf(s){var c=Object.assign({},s);delete c.at;return JSON.stringify(c)
 function refresh(force){
   if(MODE==="local"){
     return fetch("/api/snapshot",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(s){
-      var ch=!SNAP||sigOf(s)!==sigOf(SNAP);SNAP=s;SNAPAT="";ERR="";if(ch||force)render();}).catch(function(){ERR="連不上本機後端";if(SNAP)render();});
+      var ch=!SNAP||sigOf(s)!==sigOf(SNAP);SNAP=s;SNAPAT="";ERR="";if(ch||force||DIRTY)render();}).catch(function(){ERR="連不上本機後端";if(SNAP)render();});
   }
   if(MODE!=="supabase"||!TOK)return Promise.resolve();
   var q=force||!SNAP?"select=at,data":"select=at";
@@ -1310,6 +1320,9 @@ document.addEventListener("click",function(e){
   else if(a==="mpg"){if(!el.disabled){UI.mp[el.getAttribute("data-k")]=+el.getAttribute("data-p");render();}}
   else if(a==="zoom"){openZoom(el.getAttribute("src"));}
   else if(a==="unzoom"){if(history.state&&history.state.z)history.back();else closeZoom();}
+});
+document.addEventListener("input",function(e){
+  var el=e.target;if(el.getAttribute&&el.getAttribute("data-act")==="edit"){var r=route();UI.edit[r.a+"|"+r.b]=el.value;}
 });
 document.addEventListener("change",function(e){
   var el=e.target;if(el.getAttribute&&el.getAttribute("data-act")==="choose"){
