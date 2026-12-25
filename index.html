@@ -736,8 +736,8 @@ function uWorks(u,r,uc){
     '<div class="card det">'+workDetail(u,w,sel,uc)+'</div></div>';
 }
 function workDetail(u,w,x,uc){
-  var h='<div class="only-n" style="margin-bottom:8px">'+back(href("unit",u.key,"works"),"回清單")+'</div><h3><span class="c2" style="flex:1;-webkit-line-clamp:'+(NARROW?4:1)+'" data-tip="'+esc(x.title)+'" data-cut="1">'+esc((x.id?x.id+"　":"")+x.title)+'</span>'+(safeUrl(x.url)?'<small>'+ext(x.url,"打開")+'</small>':'')+'</h3>';
-  if(NARROW)h+='<div class="nm">'+A(w.columns).map(function(c,i){return '<span>'+esc(c)+' <b>'+esc(S(A(x.cells)[i])||"—")+'</b></span>';}).join("")+'</div>';
+  var h='<div class="only-n" style="margin-bottom:8px">'+back(href("unit",u.key,"works"),"回清單")+'</div><h3><span class="c2" style="flex:1;-webkit-line-clamp:'+(NARROW?4:1)+'" data-tip="'+esc(x.title)+'" data-cut="1">'+esc((x.id?x.id+"　":"")+x.title)+'</span>'+(NARROW?'':A(x.facts).map(function(f){return '<small>'+esc(f.label)+'：'+esc(f.value)+'</small>';}).join(""))+(safeUrl(x.url)?'<small>'+ext(x.url,"打開")+'</small>':'')+'</h3>';
+  if(NARROW)h+='<div class="nm">'+A(w.columns).map(function(c,i){return '<span>'+esc(c)+' <b>'+esc(S(A(x.cells)[i])||"—")+'</b></span>';}).join("")+A(x.facts).map(function(f){return '<span>'+esc(f.label)+' <b>'+esc(f.value)+'</b></span>';}).join("")+'</div>';
   /* 製作過程與成本：同名的段併成一列 */
   var by={},names=[],mt=0;
   A(x.stages).forEach(function(s){by[s.name]={t:s.text,s:s.sec};names.push(s.name);if(s.sec>mt)mt=s.sec;});
